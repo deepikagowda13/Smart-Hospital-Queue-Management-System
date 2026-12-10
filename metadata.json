@@ -1,0 +1,6 @@
+{
+  "name": "MedFlow Hospital Queue",
+  "description": "Smart hospital queue management, priority triage, live waiting room display, and load-balanced appointment scheduling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

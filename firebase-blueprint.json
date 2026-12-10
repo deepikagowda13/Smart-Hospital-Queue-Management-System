@@ -1,0 +1,362 @@
+{
+  "entities": {
+    "Department": {
+      "title": "Department",
+      "description": "Clinical hospital department with capacity and average consultation duration.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Department display name"
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[A-Z0-9]+$",
+          "description": "Short ticket prefix code"
+        },
+        "floor": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Wing and floor location"
+        },
+        "leadDoctor": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Attending physician name"
+        },
+        "activeRooms": {
+          "type": "integer",
+          "description": "Number of active consultation rooms"
+        },
+        "avgConsultMins": {
+          "type": "integer",
+          "description": "Average consultation duration in minutes"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "busy", "closed"],
+          "description": "Department operational status"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["hospital_directory"],
+          "description": "Public directory marker"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp"
+        }
+      },
+      "required": [
+        "name",
+        "code",
+        "floor",
+        "leadDoctor",
+        "activeRooms",
+        "avgConsultMins",
+        "status",
+        "visibility",
+        "updatedAt"
+      ]
+    },
+    "BoardTicket": {
+      "title": "BoardTicket",
+      "description": "Anonymized waiting room display ticket containing zero PII.",
+      "type": "object",
+      "properties": {
+        "ticketCode": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[A-Z0-9-]+$",
+          "description": "Anonymized queue token (e.g. CAR-104)"
+        },
+        "departmentId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Parent department document ID"
+        },
+        "departmentName": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Department name"
+        },
+        "priorityTier": {
+          "type": "string",
+          "enum": ["emergency", "priority", "appointment", "standard"],
+          "description": "Clinical triage priority tier"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "called", "in_service", "completed", "cancelled"],
+          "description": "Current queue lifecycle state"
+        },
+        "assignedRoom": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Assigned exam room or triage bay"
+        },
+        "estimatedWaitMins": {
+          "type": "integer",
+          "description": "Estimated wait time in minutes"
+        },
+        "queueOrder": {
+          "type": "number",
+          "description": "Priority-weighted sort key"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Authenticated creator UID"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["waiting_room"],
+          "description": "Waiting room board visibility flag"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "ticketCode",
+        "departmentId",
+        "departmentName",
+        "priorityTier",
+        "status",
+        "assignedRoom",
+        "estimatedWaitMins",
+        "queueOrder",
+        "ownerId",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrivateTicket": {
+      "title": "PrivateTicket",
+      "description": "Isolated patient intake record containing PII and triage notes.",
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Matching board_tickets document ID"
+        },
+        "ticketCode": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^[A-Z0-9-]+$",
+          "description": "Anonymized queue token"
+        },
+        "departmentId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Department ID"
+        },
+        "patientName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Patient full name"
+        },
+        "patientPhone": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Patient contact phone"
+        },
+        "visitType": {
+          "type": "string",
+          "enum": ["walk_in", "scheduled", "urgent_triage"],
+          "description": "Arrival classification"
+        },
+        "symptomCategory": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Chief complaint category"
+        },
+        "triageNotes": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Optional clinical intake notes"
+        },
+        "appointmentSlot": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Linked scheduled time slot label if applicable"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Owner user ID"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "ticketId",
+        "ticketCode",
+        "departmentId",
+        "patientName",
+        "patientPhone",
+        "visitType",
+        "symptomCategory",
+        "triageNotes",
+        "appointmentSlot",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled patient appointment slot with PII isolation.",
+      "type": "object",
+      "properties": {
+        "departmentId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Target department ID"
+        },
+        "departmentName": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Department display name"
+        },
+        "dateStr": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Appointment ISO date YYYY-MM-DD"
+        },
+        "slotLabel": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Time window label (e.g. 09:30 AM)"
+        },
+        "patientName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Patient full name"
+        },
+        "patientPhone": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Patient contact phone"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Visit reason"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "checked_in", "cancelled"],
+          "description": "Appointment status"
+        },
+        "ticketId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Linked queue ticket ID once checked in"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Owner user ID"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "departmentId",
+        "departmentName",
+        "dateStr",
+        "slotLabel",
+        "patientName",
+        "patientPhone",
+        "reason",
+        "status",
+        "ticketId",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Hospital staff and triage coordinator role record.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["triage_nurse", "coordinator", "admin"],
+          "description": "Staff role"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Staff display name"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Assignment timestamp"
+        }
+      },
+      "required": ["role", "displayName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/departments/{departmentId}": {
+      "schema": { "$ref": "#/entities/Department" },
+      "description": "Hospital departments and capacity settings"
+    },
+    "/board_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/BoardTicket" },
+      "description": "Anonymized live waiting room queue display tickets"
+    },
+    "/tickets_private/{ticketId}": {
+      "schema": { "$ref": "#/entities/PrivateTicket" },
+      "description": "PII-isolated patient intake and triage details"
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Patient scheduled appointment records"
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Authorized hospital staff and triage admins"
+    }
+  }
+}
